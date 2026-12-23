@@ -1,7 +1,6 @@
 import { Link, useNavigate, Outlet } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import {
-  getSocket,
   disconnectSocket,
   subscribeSocket,
 } from "../services/socketService.js";
@@ -121,6 +120,11 @@ export default function Layout() {
     setNotification(null);
   };
 
+  const dmUrl = "/discover";
+  // (user?.role ?? null) == import.meta.env.VITE_GROUP_ADMIN_ROLE
+  //   ? "/arena"
+  //   : "/discover";
+
   return (
     <div className="relative min-h-screen w-full">
       {/* NAVBAR */}
@@ -158,6 +162,9 @@ export default function Layout() {
                 </Link>
               </>
             )}
+            <Link to={`${dmUrl}`} className="hover:text-blue-600">
+              Donkey Monkey
+            </Link>
           </div>
         </div>
 
@@ -284,6 +291,14 @@ export default function Layout() {
               </Link>
             </>
           )}
+
+          <Link
+            to={`${dmUrl}`}
+            className="block w-full py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 px-2"
+            onClick={() => setOpen(false)}
+          >
+            Donkey Monkey
+          </Link>
 
           {user && (
             <button

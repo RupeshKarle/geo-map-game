@@ -8,15 +8,8 @@ const notify = () => {
   listeners.forEach((cb) => cb(socket));
 };
 
-export const connectSocket = (
-  token,
-  force = false
-) => {
-
-  if (
-    !force &&
-    (socket?.connected || socket?.active)
-  ) {
+export const connectSocket = (token, force = false) => {
+  if (!force && (socket?.connected || socket?.active)) {
     return socket;
   }
 
@@ -24,26 +17,19 @@ export const connectSocket = (
     socket.disconnect();
   }
 
-  socket = io(
-    import.meta.env.VITE_SOCKET_URL,
-    {
-      auth: {
-        token,
-      },
-      transports: ["websocket"],
-    }
-  );
+  socket = io(import.meta.env.VITE_SOCKET_URL, {
+    auth: {
+      token,
+    },
+    transports: ["websocket"],
+  });
 
   socket.on("connect", () => {
-
     notify(); // IMPORTANT
   });
 
   socket.on("connect_error", (err) => {
-    console.log(
-      "SOCKET ERROR",
-      err.message
-    );
+    console.log("SOCKET ERROR", err.message);
   });
 
   notify(); // IMPORTANT
@@ -52,7 +38,6 @@ export const connectSocket = (
 };
 
 export const disconnectSocket = () => {
-
   if (socket) {
     socket.disconnect();
     socket = null;
@@ -64,7 +49,6 @@ export const disconnectSocket = () => {
 export const getSocket = () => socket;
 
 export const subscribeSocket = (callback) => {
-
   listeners.add(callback);
 
   // immediately send current socket
